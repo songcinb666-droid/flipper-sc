@@ -1,0 +1,24 @@
+Filetype: Flipper Animation
+Version: 1
+
+Width: 128
+Height: 64
+Passive frames: 7
+Active frames: 13
+Frames order: 0 1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 12 13 12 13
+Active cycles: 1
+Frame rate: 2
+Duration: 360
+Active cooldown: 7
+
+Bubble slots: 1
+
+Slot: 0
+X: 67
+Y: 24
+Text: 你当我是\n闹着玩的吗?!?!
+AlignH: Left
+AlignV: Center
+StartFrame: 15
+EndFrame: 19
+

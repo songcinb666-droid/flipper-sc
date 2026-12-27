@@ -1,0 +1,19 @@
+MenuAppList Version 1
+/ext/apps/Phone/phone_wifi.fap
+/ext/apps/Phone/phone_net.fap
+/ext/apps/Phone/phone_bt.fap
+/ext/apps/NFC/nfc.fap
+/ext/apps/Phone/phone_music.fap
+/ext/apps/Infrared/infrared.fap
+/ext/apps/Infrared/ir_remote.fap
+/ext/apps/Phone/phone_usb.fap
+/ext/apps/USB/mass_storage.fap
+/ext/apps/USB/u2f.fap
+/ext/apps/USB/f0_mtp.fap
+/ext/apps/Phone/phone_gps.fap
+/ext/apps/GPIO/GPS/gps_nmea.fap
+/ext/apps/Media/music_player.fap
+/ext/apps/Tools/calculator.fap
+/ext/apps/assets/passport.fap
+/ext/apps/assets/clock_settings.fap
+/ext/apps/assets/momentum_app.fap
