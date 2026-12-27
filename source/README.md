@@ -1,12 +1,12 @@
 # 源码归档
 
-本目录保存 flipper sc 1.6 的 Android 应用源码，以及对应固件源码树。固件升级包、解开的资源和已经编译好的工具文件仍在原来的 `firmware/` 和 `工具/` 目录中，这次没有改那些二进制文件。
+本目录保存 flipper sc 1.7 的 Android 应用源码，以及对应固件源码树。固件升级包、解开的资源和已经编译好的工具文件仍在原来的 `firmware/` 和 `工具/` 目录中，这次没有改那些二进制文件。
 
 ## 目录
 
 | 路径 | 来源 |
 | --- | --- |
-| `source/android-app/` | flipper sc 1.6 的 Android / 应用源码 |
+| `source/android-app/` | flipper sc 1.7 的 Android / 应用源码 |
 | `source/firmware-official-1.5.1/` | 官方 Flipper Zero 固件 1.5.1 源码 |
 | `source/firmware-chinese-momentum-cn-v1.1.6/` | 中文固件 Momentum Firmware CN v1.1.6 源码 |
 | `source/firmware-songci1.0/` | songci1.0 固件源码 |

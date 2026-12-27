@@ -19,6 +19,7 @@ final class Speaker {
     private AudioTrack track;
     private volatile boolean running;
     private volatile boolean enabled = true;
+    private volatile boolean vibroOn;
     private volatile float hz;
     private volatile float duty;
 
@@ -135,10 +136,15 @@ final class Speaker {
         }
     }
 
+    boolean firmwareVibroActive() {
+        return vibroOn;
+    }
+
     private void startVibro() {
         if (!enabled || vibrator == null || !vibrator.hasVibrator()) {
             return;
         }
+        vibroOn = true;
         if (Build.VERSION.SDK_INT >= 26) {
             vibrator.vibrate(VibrationEffect.createOneShot(80, VibrationEffect.DEFAULT_AMPLITUDE));
         } else {
@@ -147,6 +153,7 @@ final class Speaker {
     }
 
     private void stopVibro() {
+        vibroOn = false;
         if (vibrator != null) {
             vibrator.cancel();
         }

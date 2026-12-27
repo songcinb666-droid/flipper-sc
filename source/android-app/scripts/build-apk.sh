@@ -112,8 +112,8 @@ cp "$ROOT/tools/music_README.txt" "$OUT/apk/assets/tools/music_README.txt"
   --manifest "$ROOT/android/AndroidManifest.xml" \
   --min-sdk-version 26 \
   --target-sdk-version 34 \
-  --version-code 7 \
-  --version-name 1.6 \
+  --version-code 8 \
+  --version-name 1.7 \
   "$OUT/compiled"/*.flat
 
 javac --release 8 -classpath "$ANDROID_JAR" -d "$OUT/classes" \

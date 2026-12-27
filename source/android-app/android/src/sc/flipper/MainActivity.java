@@ -23,6 +23,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Bundle;
+import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.MotionEvent;
 import android.view.View;
@@ -40,6 +41,10 @@ public class MainActivity extends Activity {
     static final String FW_OFFICIAL = "official";
     static final String FW_CN = "cn";
     static final String FW_SONGCI = "songci";
+    static final String HAPTIC_CLICK = "haptic.click";
+    static final String HAPTIC_INTENSITY = "haptic.intensity";
+    static final String LAND_BG = "land.bg";
+    static final int HAPTIC_INTENSITY_DEFAULT = 1;
     static final String SONGCI_MENU =
             "MenuAppList Version 1\n"
                     + "/ext/apps/Phone/phone_wifi.fap\n"
@@ -292,6 +297,72 @@ public class MainActivity extends Activity {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) {
             applyFullscreen();
+        }
+    }
+
+    boolean clickHapticEnabled() {
+        return prefs.getBoolean(HAPTIC_CLICK, true);
+    }
+
+    int clickHapticIntensity() {
+        int value = prefs.getInt(HAPTIC_INTENSITY, HAPTIC_INTENSITY_DEFAULT);
+        if (value < 0) {
+            return 0;
+        }
+        if (value > 2) {
+            return 2;
+        }
+        return value;
+    }
+
+    String landscapeBackgroundId() {
+        String id = prefs.getString(LAND_BG, "default");
+        if ("white".equals(id) || "blue".equals(id) || "pink".equals(id)) {
+            return id;
+        }
+        return "default";
+    }
+
+    int landscapeBackgroundColor() {
+        String id = landscapeBackgroundId();
+        if ("white".equals(id)) {
+            return 0xFFFFFFFF;
+        }
+        if ("blue".equals(id)) {
+            return 0xFFA9C9F0;
+        }
+        if ("pink".equals(id)) {
+            return 0xFFF6C6D8;
+        }
+        return 0xFF120E0C;
+    }
+
+    boolean lightLandscapeBackground() {
+        return !"default".equals(landscapeBackgroundId());
+    }
+
+    void performClickHaptic() {
+        if (!clickHapticEnabled()) {
+            return;
+        }
+        if (speaker != null && speaker.firmwareVibroActive()) {
+            return;
+        }
+        Vibrator vibrator = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+        if (vibrator == null || !vibrator.hasVibrator()) {
+            return;
+        }
+        int intensity = clickHapticIntensity();
+        long ms = intensity <= 0 ? 16L : (intensity >= 2 ? 36L : 24L);
+        int amplitude = intensity <= 0 ? 48 : (intensity >= 2 ? 220 : 128);
+        if (Build.VERSION.SDK_INT >= 26) {
+            if (!vibrator.hasAmplitudeControl()) {
+                amplitude = VibrationEffect.DEFAULT_AMPLITUDE;
+                ms = intensity <= 0 ? 18L : (intensity >= 2 ? 42L : 28L);
+            }
+            vibrator.vibrate(VibrationEffect.createOneShot(ms, amplitude));
+        } else {
+            vibrator.vibrate(ms);
         }
     }
 
@@ -760,6 +831,7 @@ public class MainActivity extends Activity {
             int w = getWidth();
             int h = getHeight();
             boolean landscape = w > h;
+            canvas.drawColor(landscape ? landscapeBackgroundColor() : 0xFF120E0C);
             if (landscape) {
                 drawDevice(canvas, w, h);
             }
@@ -779,7 +851,7 @@ public class MainActivity extends Activity {
                 }
             }
             if (layoutEdit) {
-                text.setColor(0xFFFFE6C8);
+                text.setColor(landscape && lightLandscapeBackground() ? 0xFF3A2208 : 0xFFFFE6C8);
                 text.setTextSize(Math.max(22f, Math.min(w, h) / 32f));
                 canvas.drawText("拖动按钮调整位置", w / 2f, h - 28f, text);
                 paint.setColor(0xFFFF8A1F);
@@ -787,7 +859,7 @@ public class MainActivity extends Activity {
                 text.setColor(0xFF1A120C);
                 canvas.drawText("完成", doneBtn.centerX(), doneBtn.centerY() + text.getTextSize() / 3f, text);
             } else if (!prefs.getBoolean("fullscreen", false)) {
-                text.setColor(0xFFC9A27A);
+                text.setColor(landscape && lightLandscapeBackground() ? 0xFF3A2A22 : 0xFFC9A27A);
                 text.setTextSize(Math.max(18f, Math.min(w, h) / 42f));
                 String firmwareId = prefs.getString("firmware", FW_SONGCI);
                 String foot = FW_SONGCI.equals(firmwareId)
@@ -989,7 +1061,7 @@ public class MainActivity extends Activity {
             canvas.drawText("设置", settingsBtn.centerX(), settingsBtn.centerY() + text.getTextSize() / 3f, text);
 
             text.setTextSize(dp(13f));
-            text.setColor(0xFFC9A27A);
+            text.setColor(landscape && lightLandscapeBackground() ? 0xFF3A2A22 : 0xFFC9A27A);
             String line = bootError != null ? bootError : status;
             canvas.drawText(line, w / 2f, bar + dp(18f), text);
         }
@@ -1151,8 +1223,14 @@ public class MainActivity extends Activity {
             y = section(canvas, x, y, "声音与屏幕");
             y = toggleRow(canvas, x, y, right, "声音", prefs.getBoolean("sound", true), 2);
             y = note(canvas, x, y, right, "打开后，固件扬声器模型的音调会从手机扬声器播出。");
+            y = toggleRow(canvas, x, y, right, "按键震动", clickHapticEnabled(), 19);
+            y = note(canvas, x, y, right, "打开后，点按模拟按键时手机会短震一下。这和固件自己的振动马达效果分开。");
+            y = actionRow(canvas, x, y, right, "震动强度：" + hapticIntensityLabel(), 20);
+            y = note(canvas, x, y, right, "点一下在弱、中、强之间切换。默认是中。关闭按键震动后，这项仍会保存。");
             String orient = prefs.getString("orientation", "landscape");
             y = actionRow(canvas, x, y, right, "屏幕方向：" + orientLabel(orient), 3);
+            y = actionRow(canvas, x, y, right, "横屏背景：" + landscapeBackgroundLabel(), 21);
+            y = note(canvas, x, y, right, "点一下在默认、白色、蓝色、粉色之间切换。默认保持原来的深色背景。");
             y = toggleRow(canvas, x, y, right, "全屏", prefs.getBoolean("fullscreen", false), 18);
             y = note(canvas, x, y, right, "打开后隐藏系统状态栏和导航栏，横屏时只留下机身、屏幕和按键。");
 
@@ -1190,6 +1268,31 @@ public class MainActivity extends Activity {
                 return "当前：Momentum 中文固件 v1.1.6（kalicyh/Momentum-Firmware-CN，GPL-3.0）";
             }
             return "当前：官方 Flipper Zero 固件 1.5.1";
+        }
+
+        private String hapticIntensityLabel() {
+            int value = clickHapticIntensity();
+            if (value <= 0) {
+                return "弱";
+            }
+            if (value >= 2) {
+                return "强";
+            }
+            return "中";
+        }
+
+        private String landscapeBackgroundLabel() {
+            String id = landscapeBackgroundId();
+            if ("white".equals(id)) {
+                return "白色";
+            }
+            if ("blue".equals(id)) {
+                return "蓝色";
+            }
+            if ("pink".equals(id)) {
+                return "粉色";
+            }
+            return "默认";
         }
 
         private String orientLabel(String orient) {
@@ -1446,6 +1549,18 @@ public class MainActivity extends Activity {
                 requestReload();
             } else if (id == 14) {
                 pickToolFile();
+            } else if (id == 19) {
+                edit.putBoolean(HAPTIC_CLICK, !clickHapticEnabled()).apply();
+            } else if (id == 20) {
+                int next = clickHapticIntensity() >= 2 ? 0 : clickHapticIntensity() + 1;
+                edit.putInt(HAPTIC_INTENSITY, next).apply();
+                performClickHaptic();
+            } else if (id == 21) {
+                String current = landscapeBackgroundId();
+                String next = "default".equals(current)
+                        ? "white"
+                        : ("white".equals(current) ? "blue" : ("blue".equals(current) ? "pink" : "default"));
+                edit.putString(LAND_BG, next).apply();
             }
             invalidate();
         }
@@ -1511,6 +1626,7 @@ public class MainActivity extends Activity {
             held[pointerId] = button;
             if (button >= 0) {
                 Emu.nativeButton(button, true);
+                performClickHaptic();
             }
         }
 
