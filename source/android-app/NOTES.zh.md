@@ -4,7 +4,7 @@
 
 这台构建环境没有魅族 21，也没有 `/dev/kvm`。Android 模拟器只能用软件模拟。系统服务起来过，但安装 1.6 APK 时包管理服务中断，随后屏幕保持黑屏，应用没有成功装进模拟器。**这份 1.6 APK 没有装到魅族 21 上，也没有在模拟器里跑起来。** 横屏机身、全屏和设置菜单没有手机或模拟器界面截图。下面写“已实现”的，是代码已经接上。写“电脑上已核对”的，是用同一套模拟核心跑固件，截图来自固件自己的 128×64 帧缓冲，不是 Android 覆盖层。手机上的 USB 设备、Wi-Fi 连接、蓝牙配对、红外发射、NFC 读卡、扬声器播放、权限弹窗和安装过程都还没有实测。
 
-版本：versionName 1.7，versionCode 8，只有 arm64-v8a。原生库 `libflipper_emu.so` 的 LOAD 段按 16384 字节对齐。APK 用 `apksigner verify --min-sdk-version 21` 核对，v1、v2、v3 签名都通过。用户歌曲 `user-song.mp3` 的 SHA-256 仍是 `4e6d330355e253233df6b106c49a67164091bf175f824a4b63232a9b62f888bb`。
+版本：versionName 1.7，versionCode 8，只有 arm64-v8a。原生库 `libflipper_emu.so` 的 LOAD 段按 16384 字节对齐。APK 用 `apksigner verify --min-sdk-version 21` 核对，v1、v2、v3 签名都通过。APK 的 SHA-256 是 `70799063d8038632995f745f362223f0859b93d9e425cd0e5497fa85a19bfb2f`。用户歌曲 `user-song.mp3` 的 SHA-256 仍是 `4e6d330355e253233df6b106c49a67164091bf175f824a4b63232a9b62f888bb`。原来的 1.6 签名密钥不在本机构建环境里，1.7 使用新生成的密钥。证书 SHA-256 与 1.6 不同，手机上可能需要先卸载 1.6 再安装。
 
 ## 1.7 改了什么
 

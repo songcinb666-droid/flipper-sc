@@ -8,7 +8,7 @@
 
 flipper sc 在 Android 应用里真正执行 Flipper Zero 固件。执行核心是 `libflipper_emu.so`，来自 GPL 许可的 dryflash STM32WB55 模拟器。来宾芯片是 32 位 Cortex-M4，和手机的 arm64 不是同一套指令集，所以不能像 PocketNT、iDroid 那样让来宾代码直接在手机 CPU 上跑。屏幕上的像素由正在运行的固件绘制，不是另做一套仿界面。
 
-1.6 默认启动 songci1.0。设置里可以切换 songci1.0、官方固件 1.5.1、中文固件 Momentum CN v1.1.6。三套固件各自使用独立的虚拟 SD 卡。
+1.7 默认启动 songci1.0。设置里可以切换 songci1.0、官方固件 1.5.1、中文固件 Momentum CN v1.1.6。三套固件各自使用独立的虚拟 SD 卡。设置里还可以开关模拟按键的点击震动、调节震动强度，并把横屏背景改成白色、蓝色或粉色。
 
 这些安装包都没有在魅族 21 上实测。
 
@@ -16,7 +16,7 @@ flipper sc 在 Android 应用里真正执行 Flipper Zero 固件。执行核心�
 
 | 路径 | 内容 |
 | --- | --- |
-| `apk/` | 1.0 到 1.6 的安装包，以及 `SHA256SUMS` |
+| `apk/` | 1.0 到 1.7 的安装包，以及 `SHA256SUMS` |
 | `firmware/songci1.0/` | songci1.0 升级包、解开的资源、songci1.0 的工具文件 |
 | `firmware/official-1.5.1/` | 官方 1.5.1 升级包、从 `resources.ths` 解开的资源 |
 | `firmware/chinese-momentum-cn-v1.1.6/` | Momentum CN v1.1.6 升级包和解开的资源 |
@@ -38,6 +38,7 @@ flipper sc 在 Android 应用里真正执行 Flipper Zero 固件。执行核心�
 | 1.4 | `apk/flipper-sc-1.4.apk` | 5 | 18286991 | `cab3b015ecfee04aaf57dd2a905240b6ae51e233a9f950507cf50e30e9b55708` | 补上 `TRANSMIT_IR`，并加入红外、GPS、Phone WiFi、Phone BT |
 | 1.5 | `apk/flipper-sc-1.5.apk` | 6 | 23661015 | `d1d66d7a3d44013709e01720549c725b0f7668c217a491fa438762fc392b5010` | 固件内输入密码和 PIN、时间电量同步、用户歌曲、导入工具、应用层开机动画 |
 | 1.6 | `apk/flipper-sc-1.6.apk` | 7 | 33331815 | `37d2d7d976b0cb64f076ff025263b28cce88a97717a36a3bc01a67b906530e69` | 默认 songci1.0、全屏、横屏实体外观、USB 主机；开机动画改到固件内 |
+| 1.7 | `apk/flipper-sc-1.7.apk` | 8 | 33331815 | `70799063d8038632995f745f362223f0859b93d9e425cd0e5497fa85a19bfb2f` | 模拟按键点击震动、震动开关和强度、横屏白色/蓝色/粉色背景 |
 
 全部只有 `arm64-v8a`。minSdk 26，targetSdk 34。原生库 LOAD 段按 16384 字节对齐。签名方案 v1、v2、v3 均可通过校验。
 
