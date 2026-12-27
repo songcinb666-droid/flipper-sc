@@ -1,0 +1,67 @@
+{
+  "$comment": "SPDX-License-Identifier: GPL-3.0-or-later. Written by scripts/compat-matrix.mjs in the nightly CI, never by hand. true = seen working, false = seen failing, null = could not run. `checked` is the last run that wrote this file.",
+  "checked": "2026-12-20",
+  "commit": "a84305c",
+  "results": {
+    "official": {
+      "boots": true,
+      "desktop": true,
+      "apps": true,
+      "entries": 10,
+      "ota": true,
+      "problem": null,
+      "verdict": null
+    },
+    "momentum": {
+      "boots": true,
+      "desktop": true,
+      "apps": true,
+      "entries": 11,
+      "ota": true,
+      "problem": null,
+      "verdict": null
+    },
+    "unleashed": {
+      "boots": true,
+      "desktop": true,
+      "apps": true,
+      "entries": 12,
+      "ota": true,
+      "problem": null,
+      "verdict": null
+    },
+    "roguemaster": {
+      "boots": true,
+      "desktop": true,
+      "apps": true,
+      "entries": 15,
+      "ota": true,
+      "problem": null,
+      "verdict": null
+    }
+  },
+  "latest": {
+    "unleashed": {
+      "version": "unlshd-098",
+      "url": "https://github.com/DarkFlippers/unleashed-firmware/releases/download/unlshd-098/flipper-z-f7-update-unlshd-098.tgz",
+      "boots": true,
+      "desktop": true,
+      "apps": true,
+      "entries": 12,
+      "ota": true,
+      "problem": null,
+      "verdict": null
+    },
+    "roguemaster": {
+      "version": "RM1128-1643-8b29aaa1",
+      "url": "https://github.com/RogueMaster/flipperzero-firmware-wPlugins/releases/download/RM1128-1643-8b29aaa1/RM1128-1643-8b29aaa1.tgz",
+      "boots": true,
+      "desktop": true,
+      "apps": false,
+      "entries": 9,
+      "ota": true,
+      "problem": "The firmware crashed: Possible use-after-free",
+      "verdict": "firmware"
+    }
+  }
+}

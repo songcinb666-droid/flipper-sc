@@ -1,0 +1,305 @@
+#include <furi.h>
+
+#include <gui/gui.h>
+#include <gui/view_holder.h>
+#include <gui/modules/empty_screen.h>
+
+#include <dialogs/dialogs.h>
+#include <assets_icons.h>
+
+#include <furi_hal_version.h>
+#include <furi_hal_region.h>
+#include <furi_hal_bt.h>
+#include <furi_hal_info.h>
+
+#ifdef MOMENTUM_UI_LANG_ZH_CN
+#define ABOUT_UI_TEXT(en, zh) (zh)
+#define ABOUT_TOP_PADDING 3
+#else
+#define ABOUT_UI_TEXT(en, zh) (en)
+#define ABOUT_TOP_PADDING 0
+#endif
+
+typedef DialogMessageButton (*AboutDialogScreen)(DialogsApp* dialogs, DialogMessage* message);
+
+static DialogMessageButton about_screen_product(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    FuriString* screen_header = furi_string_alloc_printf(
+        "%s: %s\n%s: %s",
+        ABOUT_UI_TEXT("Product", "产品"),
+        furi_hal_version_get_model_name(),
+        ABOUT_UI_TEXT("Model", "型号"),
+        furi_hal_version_get_model_code());
+
+    FuriString* screen_text = furi_string_alloc_printf(
+        "FCC ID: %s\n"
+        "IC: %s",
+        furi_hal_version_get_fcc_id(),
+        furi_hal_version_get_ic_id());
+
+    dialog_message_set_header(
+        message, furi_string_get_cstr(screen_header), 0, 3, AlignLeft, AlignTop);
+    dialog_message_set_text(
+        message, furi_string_get_cstr(screen_text), 0, 29, AlignLeft, AlignTop);
+    result = dialog_message_show(dialogs, message);
+
+    furi_string_free(screen_header);
+    furi_string_free(screen_text);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_address(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    const char* screen_text = "Flipper Devices Inc.\n"
+                              "Suite B #551, 2803\n"
+                              "Philadelphia Pike, Claymont\n"
+                              "DE, USA 19703\n";
+
+    dialog_message_set_text(message, screen_text, 0, ABOUT_TOP_PADDING, AlignLeft, AlignTop);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_compliance(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    const char* screen_text = ABOUT_UI_TEXT(
+        "For all compliance\ncertificates, please visit:\nwww.flipp.dev/compliance",
+        "查看全部合规认证，\n请访问：\nwww.flipp.dev/compliance");
+
+    dialog_message_set_text(message, screen_text, 0, ABOUT_TOP_PADDING, AlignLeft, AlignTop);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_group(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    const char* screen_text = "QQ交流群：716547787\n"
+                              "固件源码地址:\n"
+                              "kalicyh/Momentum-Firmware";
+
+    dialog_message_set_text(message, screen_text, 0, 3, AlignLeft, AlignTop);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_icon1(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    dialog_message_set_icon(message, &I_Certification1_103x56, 13, 0);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_icon2(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    dialog_message_set_icon(message, &I_Certification2_46x33, 15, 10);
+    dialog_message_set_text(
+        message, furi_hal_version_get_mic_id(), 63, 27, AlignLeft, AlignCenter);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_cert_china_0(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    dialog_message_set_icon(message, &I_CertificationChina0_121x41, 3, 3);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_cert_china_1(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    dialog_message_set_icon(message, &I_CertificationChina1_124x47, 3, 3);
+    dialog_message_set_text(
+        message, furi_hal_version_get_srrc_id(), 55, 11, AlignLeft, AlignBottom);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_cert_taiwan(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    dialog_message_set_icon(message, &I_CertificationTaiwan_33x32, 3, 10);
+    dialog_message_set_text(
+        message, furi_hal_version_get_ncc_id(), 39, 30, AlignLeft, AlignBottom);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_cert_mexico(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+
+    dialog_message_set_icon(message, &I_CertificationMexico_98x41, 17, 4);
+    result = dialog_message_show(dialogs, message);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_hw_version(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+    FuriString* buffer;
+    buffer = furi_string_alloc();
+    const char* my_name = furi_hal_version_get_name_ptr();
+
+    furi_string_cat_printf(
+        buffer,
+        "%d.F%dB%dC%d %s:%s %s\n",
+        furi_hal_version_get_hw_version(),
+        furi_hal_version_get_hw_target(),
+        furi_hal_version_get_hw_body(),
+        furi_hal_version_get_hw_connect(),
+        furi_hal_version_get_hw_region_name(),
+        furi_hal_region_get_name(),
+        my_name ? my_name : ABOUT_UI_TEXT("Unknown", "未知"));
+
+    furi_string_cat_printf(buffer, ABOUT_UI_TEXT("Serial Number:\n", "序列号:\n"));
+    const uint8_t* uid = furi_hal_version_uid();
+    for(size_t i = 0; i < furi_hal_version_uid_size(); i++) {
+        furi_string_cat_printf(buffer, "%02X", uid[i]);
+    }
+
+    dialog_message_set_header(
+        message, ABOUT_UI_TEXT("Hardware Info:", "硬件信息:"), 0, 3, AlignLeft, AlignTop);
+    dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 16, AlignLeft, AlignTop);
+    result = dialog_message_show(dialogs, message);
+    furi_string_free(buffer);
+
+    return result;
+}
+
+static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMessage* message) {
+    DialogMessageButton result;
+    FuriString* buffer;
+    buffer = furi_string_alloc();
+    const Version* ver = furi_hal_version_get_firmware_version();
+    const BleGlueC2Info* c2_ver = NULL;
+#if defined(SRV_BT) || defined(FAP_VERSION)
+    c2_ver = ble_glue_get_c2_info();
+#endif
+
+    if(!ver) { //-V1051
+        furi_string_cat_printf(buffer, ABOUT_UI_TEXT("No info\n", "无信息\n"));
+    } else {
+        uint16_t api_major, api_minor;
+        furi_hal_info_get_api_version(&api_major, &api_minor);
+        furi_string_cat_printf(
+            buffer,
+            "%s [%s]\n%s%s [%d.%d] %s\n[%d] ",
+            version_get_version(ver),
+            version_get_builddate(ver),
+            version_get_dirty_flag(ver) ? "[!] " : "",
+            version_get_githash(ver),
+            api_major,
+            api_minor,
+            c2_ver ? c2_ver->StackTypeString : "<none>",
+            version_get_target(ver));
+        if(!strcmp(version_get_version(ver), "mntm-dev") &&
+           strcmp(version_get_gitbranch(ver), "dev")) {
+            // Not a tag but not dev branch, show custom branch
+            furi_string_cat(buffer, version_get_gitbranch(ver));
+        } else {
+            furi_string_cat(buffer, "momentum-fw.dev");
+        }
+    }
+
+    dialog_message_set_header(
+        message, ABOUT_UI_TEXT("Firmware Info:", "固件信息:"), 0, 3, AlignLeft, AlignTop);
+    dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 14, AlignLeft, AlignTop);
+    result = dialog_message_show(dialogs, message);
+    furi_string_free(buffer);
+
+    return result;
+}
+
+const AboutDialogScreen about_screens[] = {
+    about_screen_product,
+    about_screen_hw_version,
+    about_screen_fw_version,
+    about_screen_group,
+    about_screen_compliance,
+    about_screen_address,
+    about_screen_icon1,
+    about_screen_icon2,
+    about_screen_cert_china_0,
+    about_screen_cert_china_1,
+    about_screen_cert_taiwan,
+    about_screen_cert_mexico,
+};
+
+int32_t about_settings_app(void* p) {
+    bool about_battery = p && !strncmp(p, "about_battery", strlen("about_battery"));
+    DialogsApp* dialogs = furi_record_open(RECORD_DIALOGS);
+    DialogMessage* message = dialog_message_alloc();
+
+    Gui* gui = furi_record_open(RECORD_GUI);
+    ViewHolder* view_holder = view_holder_alloc();
+    EmptyScreen* empty_screen = empty_screen_alloc();
+
+    size_t screen_index = 0;
+    DialogMessageButton screen_result;
+
+    // draw empty screen to prevent menu flickering
+    view_holder_attach_to_gui(view_holder, gui);
+    view_holder_set_view(view_holder, empty_screen_get_view(empty_screen));
+
+    int32_t ret = 0;
+    while(1) {
+        if(screen_index >= COUNT_OF(about_screens) - 1) {
+            dialog_message_set_buttons(message, ABOUT_UI_TEXT("Prev.", "上一页"), NULL, NULL);
+        } else if(screen_index == 0 && !about_battery) {
+            dialog_message_set_buttons(message, NULL, NULL, ABOUT_UI_TEXT("Next", "下一页"));
+        } else {
+            dialog_message_set_buttons(
+                message,
+                ABOUT_UI_TEXT("Prev.", "上一页"),
+                NULL,
+                ABOUT_UI_TEXT("Next", "下一页"));
+        }
+
+        screen_result = about_screens[screen_index](dialogs, message);
+
+        dialog_message_set_icon(message, NULL, 0, 0);
+        dialog_message_set_header(message, NULL, 0, 0, AlignLeft, AlignTop);
+        dialog_message_set_text(message, NULL, 0, 0, AlignLeft, AlignTop);
+
+        if(screen_result == DialogMessageButtonLeft) {
+            if(screen_index <= 0) {
+                ret = 1;
+                break;
+            } else {
+                screen_index--;
+            }
+        } else if(screen_result == DialogMessageButtonRight) {
+            if(screen_index < COUNT_OF(about_screens) - 1) {
+                screen_index++;
+            }
+        } else if(screen_result == DialogMessageButtonBack) {
+            break;
+        }
+    }
+
+    dialog_message_free(message);
+    furi_record_close(RECORD_DIALOGS);
+
+    view_holder_set_view(view_holder, NULL);
+    view_holder_free(view_holder);
+    empty_screen_free(empty_screen);
+    furi_record_close(RECORD_GUI);
+
+    return ret;
+}

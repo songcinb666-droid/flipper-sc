@@ -2,7 +2,7 @@
 
 这是 flipper sc 的归档，已放到 GitHub 私密仓库 `flipper-sc`。GitHub 仓库名不能包含空格，所以仓库名用 `flipper-sc`。启动器名称仍是 `flipper sc`，包名仍是 `sc.flipper`。
 
-这些文件已经上传到该私密仓库。
+这些文件已经上传到该私密仓库。源码在 [`source/`](source/README.md)。
 
 ## 这是什么
 
@@ -25,6 +25,7 @@ flipper sc 在 Android 应用里真正执行 Flipper Zero 固件。执行核心�
 | `工具/分类说明.md` | 三套固件工具的分类、清单名、形态和 API |
 | `docs/` | 开发结构、工具制作、硬件穿透、开发历程、songci1.0 原理 |
 | `docs/images/` | 电脑上从固件帧缓冲取得的界面图，不是魅族 21 实机截图 |
+| `source/` | Android 应用源码，以及官方、中文和 songci1.0 固件源码。说明见 [source/README.md](source/README.md) |
 
 ## 安装包
 

@@ -1,0 +1,12 @@
+App(
+    appid="phone_net",
+    name="Phone Net",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="phone_net_app",
+    stack_size=4 * 1024,
+    fap_icon="net_10px.png",
+    fap_category="GPIO",
+    fap_version="1.0",
+    fap_description="Use the phone network through the flipper sc WiFi bridge",
+    fap_author="flipper sc",
+)

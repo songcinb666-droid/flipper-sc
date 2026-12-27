@@ -1,0 +1,12 @@
+App(
+    appid="phone_wifi",
+    name="Phone WiFi",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="phone_wifi_app",
+    stack_size=8 * 1024,
+    fap_icon="wifi_10px.png",
+    fap_category="GPIO",
+    fap_version="1.1",
+    fap_description="Scan nearby WiFi and join a selected network",
+    fap_author="flipper sc",
+)

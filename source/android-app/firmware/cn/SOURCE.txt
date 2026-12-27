@@ -1,0 +1,12 @@
+Chinese firmware bundled by flipper sc
+
+Name: Momentum Firmware CN v1.1.6, original-device package
+File: momentum-fw-cn-v1.1.6-original.tgz
+Source: https://github.com/kalicyh/Momentum-Firmware-CN
+Release: https://github.com/kalicyh/Momentum-Firmware-CN/releases/tag/v1.1.6
+License: GPL-3.0
+SHA-256: 04c0d36dfaa8cb072545cd2f3bdac57fec0cd6d1a6b64684dfc604b2cdbaf5a7
+
+This is a community Chinese localization of Momentum Firmware, not an official Flipper Devices language pack. Official firmware 1.5.1 has no Chinese UI pack. The app can switch back to the official 1.5.1 package.
+
+The upstream package includes that firmware's own SD resources and apps. flipper sc does not add attack tools on top of it.

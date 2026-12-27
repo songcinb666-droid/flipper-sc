@@ -1,0 +1,12 @@
+App(
+    appid="phone_usb",
+    name="Phone USB",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="phone_usb_app",
+    stack_size=4 * 1024,
+    fap_icon="usb_10px.png",
+    fap_category="Phone",
+    fap_version="1.0",
+    fap_description="List, open, and talk to USB devices attached to the phone",
+    fap_author="flipper sc",
+)

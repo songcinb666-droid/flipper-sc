@@ -1,0 +1,12 @@
+App(
+    appid="phone_gps",
+    name="Phone GPS",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="phone_gps_app",
+    stack_size=4 * 1024,
+    fap_icon="gps_10px.png",
+    fap_category="GPIO",
+    fap_version="1.0",
+    fap_description="Show coordinates from the phone location service",
+    fap_author="flipper sc",
+)

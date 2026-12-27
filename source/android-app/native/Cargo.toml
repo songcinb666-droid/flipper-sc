@@ -1,0 +1,19 @@
+[package]
+name = "flipper_emu"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "JNI host that runs official Flipper Zero firmware through the dryflash STM32WB55 emulator"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+dryflash-core = { path = "../vendor/dryflash-FZ/core" }
+jni = "0.21"
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 4
+panic = "unwind"

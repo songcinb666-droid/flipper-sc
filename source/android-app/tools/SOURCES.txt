@@ -1,0 +1,117 @@
+Bundled Flipper tools and their sources
+
+These files are copied into the virtual SD card only when the user turns the matching switch on.
+
+1. flipjump.fap
+   App: FlipJump v1.0, C build for official firmware API 88.x
+   Source: https://github.com/koloideal/FlipJump
+   Release: https://github.com/koloideal/FlipJump/releases/tag/v1.0
+   License: MIT
+   SHA-256: 68010bd9a30b97b44890a7ea74058dace1c03d1e656a4a8aa9ab14908462607b
+   Install path: apps/Games/flipjump.fap
+   Used with: official firmware 1.5.1
+
+2. music_player.fap
+   App: Music Player 1.4, catalog build for SDK API 88.2
+   Source: https://github.com/flipperdevices/flipperzero-good-faps
+   Catalog: https://catalog.flipperzero.one/application/64e601769dcecacb9028b283/page
+   Build: https://catalog.flipperzero.one/api/v0/1/application/version/6a80876463013e0edb1e7261/build/f7/88.2
+   License: GPL-3.0
+   SHA-256: 6cfd75084d2974174689984cee33f9000fe9c9d00ec1e31dbfb76942d4cab49b
+   Install path: apps/Media/music_player.fap
+   Used with: official firmware 1.5.1
+
+3. music_player_87.fap
+   App: Music Player 1.4, catalog build for SDK API 87.1
+   Same source and GPL-3.0 license as above
+   Build: https://catalog.flipperzero.one/api/v0/1/application/version/6a80876463013e0edb1e7261/build/f7/87.1
+   SHA-256: 6aec57a46fa97502f98b5cb92f4ec4e7434d895232b26051e3b0298eaaae8038
+   Kept for the Chinese firmware's API 87.1. Momentum CN v1.1.6 already ships apps/Media/music_player.fap, so the app does not replace that bundled player.
+
+4. Amazing_Grace.fmf, Silent_Night.fmf, Haste_to_the_Wedding.fmf
+   Source: https://github.com/Tonsil/flipper-music-files
+   License: GPL-3.0
+   SHA-256:
+     Amazing_Grace.fmf f03c44d7075e38c774b5837a3398d18792143e578e67d7b310c6706432d4e996
+     Silent_Night.fmf ae2ca924cc0cd50990897b80aa80f942c32a2b083cd6899e65808b5cbca0e8f7
+     Haste_to_the_Wedding.fmf 7c6e698ef0e3b7f827165616706353899630fe285bd19c0106ece30b153a1c7e
+   Install paths: music_player/ and apps_data/music_player/
+
+5. phone_net.fap
+   App: Phone Net, built for official firmware API 88.2
+   Source: tools/phone_net/phone_net.c in this repository
+   License: GPL-3.0, because it is built against the Flipper firmware SDK
+   SHA-256: 99322124f51c1b180501c2459f0342110bb1e8696b7105d9fcf5563792737b74
+   Install path: apps/GPIO/phone_net.fap
+   Used with: official firmware 1.5.1, only while WiFi passthrough is on
+   It talks to the phone over the expansion UART. It is not a Wi-Fi attack tool.
+
+6. phone_net_87.fap
+   App: Phone Net, built for Chinese firmware API 87.1
+   Same source and GPL-3.0 license as above
+   SHA-256: a6c1a17a89e422d51fb56476e29fb4a628990235521ecab3ce5453afe0653fc4
+   Install path: apps/GPIO/phone_net.fap
+   Used with: Momentum CN v1.1.6, only while WiFi passthrough is on
+
+7. phone_wifi.fap and phone_wifi_87.fap
+   App: Phone WiFi, scan nearby networks, enter a password, and ask the phone to join
+   Source: tools/phone_wifi/phone_wifi.c
+   License: GPL-3.0, because it is built against the Flipper firmware SDK
+   SHA-256:
+     phone_wifi.fap 1c76c1f3c47faa7cc36eb93abc0ed4881faf072b073a02542dd187922f32c08e
+     phone_wifi_87.fap 41a981c0008b35b0f59df23c292f051d1b874277c8753430074a9ac845274524
+   Install path: apps/GPIO/phone_wifi.fap
+   Used only while the WiFi switch is on. It is not a Wi-Fi attack tool.
+
+8. phone_bt.fap and phone_bt_87.fap
+   App: Phone BT, scan, pair, enter a PIN when asked, and connect through the phone Bluetooth radio
+   Source: tools/phone_bt/phone_bt.c
+   License: GPL-3.0
+   SHA-256:
+     phone_bt.fap 88d2ce8c857c812bc267338e833354ae8bd5b20a4cb43f8038a1cd9bbc138565
+     phone_bt_87.fap 83c1ffa33116132703e3701f2a159ef046751c461c774a4f9d39f7ff26ab49d2
+   Install path: apps/GPIO/phone_bt.fap
+   Used only while the Bluetooth switch is on. It is not a spam or attack tool.
+
+9. phone_gps.fap and phone_gps_87.fap
+   App: Phone GPS, shows coordinates supplied by the phone location service
+   Source: tools/phone_gps/phone_gps.c
+   License: GPL-3.0
+   Install path: apps/GPIO/phone_gps.fap
+   Used only while the GPS switch is on.
+
+10. phone_music.fap and phone_music_87.fap
+    App: Phone Music, asks the phone to play the bundled test MP3 or the user song
+    Source: tools/phone_music/phone_music.c
+    License: GPL-3.0
+    SHA-256:
+      phone_music.fap 15fa03dd8a4c06fb994ce4be998158fdb236b9d739dbe67e8d727c91ed25ea4e
+      phone_music_87.fap 56daddc381d9e6c4d19a354d91834e1e98d643b083e65bed99f591fea8072248
+    Install path: apps/Media/phone_music.fap
+
+11. flipper_sc_test.mp3
+    Original short test tone generated for this app. Not a commercial recording.
+    SHA-256: df2880dbca73ad0ef5df7fa9aed66e39db7812f031cdf87a8753005b43eb6fc8
+    Install path: music/flipper_sc_test.mp3
+
+11b. user-song.mp3
+    User-provided recording uploaded for this app. Metadata title: 街上的宝剑 - FAC-D12.
+    About 2 minutes 15 seconds.
+    SHA-256: 4e6d330355e253233df6b106c49a67164091bf175f824a4b63232a9b62f888bb
+    Install path: music/user-song.mp3
+    Play it with Phone Music. The firmware Music Player cannot play MP3.
+
+12. flipper_sc_test.fmf
+    Original short FMF phrase for the firmware Music Player, which cannot play MP3.
+    SHA-256: ac370c5e1dc7aec8a8f3d45fb7e197bb0f7a80e9d4f3d5cd00c263b256080d00
+    Install paths: music_player/flipper_sc_test.fmf and apps_data/music_player/flipper_sc_test.fmf
+
+11c. phone_usb.fap
+    App: Phone USB, lists USB devices attached to the phone, opens one, and talks to a USB serial device or reads mass-storage inquiry data
+    Source: tools/phone_usb/phone_usb.c
+    License: GPL-3.0, because it is built against the Flipper firmware SDK
+    SHA-256: 0b438f840a97b8aedd4895c5d09f3f16dbe49e07d0d041717762f69a0f203fad
+    Install path: apps/Phone/phone_usb.fap
+    Used with songci1.0. It is not a BadUSB or HID keystroke tool.
+
+Attack tools, jammers, spam apps, and key-recovery apps are not included in this toolbar.

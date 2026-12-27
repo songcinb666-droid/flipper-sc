@@ -1,0 +1,9 @@
+/native/target/
+/build/
+/dist/
+*.apk
+*.idsig
+.cargo-ok
+keystore/*.jks
+keystore/*.keystore
+/native/.cargo/
