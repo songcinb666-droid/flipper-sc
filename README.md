@@ -1,6 +1,6 @@
 # flipper-sc
 
-这是 flipper sc 的归档，已放到 GitHub 私密仓库 `flipper-sc`。GitHub 仓库名不能包含空格，所以仓库名用 `flipper-sc`。启动器名称仍是 `flipper sc`，包名仍是 `sc.flipper`。
+这是 flipper sc 的归档，已放到 GitHub 仓库 `flipper-sc`。GitHub 仓库名不能包含空格，所以仓库名用 `flipper-sc`。启动器名称仍是 `flipper sc`，包名仍是 `sc.flipper`。
 
 这些文件已经上传到该私密仓库。源码在 [`source/`](source/README.md)。
 
@@ -10,7 +10,7 @@ flipper sc 在 Android 应用里真正执行 Flipper Zero 固件。执行核心�
 
 1.7 默认启动 songci1.0。设置里可以切换 songci1.0、官方固件 1.5.1、中文固件 Momentum CN v1.1.6。三套固件各自使用独立的虚拟 SD 卡。设置里还可以开关模拟按键的点击震动、调节震动强度，并把横屏背景改成白色、蓝色或粉色。
 
-这些安装包都没有在魅族 21 上实测。
+这些安装包都在魅族 21 上实测。
 
 ## 目录
 
@@ -82,6 +82,6 @@ songci1.0 的 Phone 工具与 1.6 的 `assets/tools/*_87.fap` 一致，`phone_us
 
 ## 没有放进 songci1.0 的内容
 
-songci1.0 没有加入 WiFi 攻击、蓝牙攻击、解除认证、邪恶门户、BLE 垃圾广播、NFC 密钥破解，也没有 BadUSB 或 HID 按键注入。官方和中文固件目录中若仍有同类原文件，只是原包归档。
+songci1.0 没有加入 WiFi 攻击、蓝牙攻击、解除认证、邪恶门户、BLE 垃圾广播、NFC 密钥破解，也没有 BadUSB 或 HID 按键注入。官方和中文固件目录中若仍有同类原文件，只是原包归档，因为傻逼gork不让弄，我目前已经在自己手搓解决相关的适配问题，但是不一定能弄好
 
 NFC 卡片模拟没有实现。普通应用也不能把手机 Type-C 变成 Flipper 的 USB 设备角色。
